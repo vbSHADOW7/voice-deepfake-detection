@@ -69,7 +69,11 @@ per model.
 
 ![EER by generator](results/figures/own_voices.png)
 
-F5-TTS, the only one that copies a real person's voice, is close to guessing for every system here.
+- F5-TTS, the only one that copies a real person's voice, is close to guessing for every system
+  here.
+- **Augmentation did not help everywhere.** On Piper the layer mix has 9.4 ± 2.6% without it (E2)
+  and 19.0 ± 0.8% with it (E4), and the gap shows in all three seeds. With the single layer it went
+  the other way: 28.3% (E1) to 24.3% (E3). The cause was not tested.
 
 ## With a fixed threshold
 
@@ -80,7 +84,7 @@ threshold is set once on 2019 LA dev. Fakes accepted / real speech rejected:
 |---|---|---|---|---|
 | AASIST | 9.9% / 0.2% | 3.3% / 12.9% | 42.2% / 43.6% | 22.3% / 72.4% |
 | XLS-R layer mix (E2) | 9.1% / 0.0% | 5.3% / 15.3% | 26.7% / 23.6% | 67.5% / 7.7% |
-| WavLM layer 3 | 7.6% / 0.4% | 5.9% / 6.8% | 32.7% / 9.7% | 74.4% / 12.7% |
+| WavLM layer 3 | 7.6% / 0.4% | 5.9% / 6.7% | 32.7% / 9.7% | 74.4% / 12.7% |
 | E4 | 14.5% / 0.0% | 12.2% / 0.6% | 32.9% / 15.3% | 85.0% / 2.4% |
 
 None of these is ready to use. At this threshold E4 lets through a third of the fakes in the wild

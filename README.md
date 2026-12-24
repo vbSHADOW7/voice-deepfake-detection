@@ -118,6 +118,8 @@ Rules that keep the numbers honest:
 - **Voice cloning is not solved.** On F5-TTS clips the best main system still has 32% EER.
 - **A threshold set in the lab does not carry over.** With one, the XLS-R + augmentation model
   accepts about a third of the In-the-Wild fakes and 85% of those from the new generators.
+- **Augmentation is not a gain everywhere.** On Piper clips it raised the error of the XLS-R layer
+  mix from 9.4% to 19.0%. The cause was not tested.
 - **The own test set is small and clean:** 891 fakes from three tools, read English only.
 - **Only the first 4 seconds of a clip are scored** in the experiments.
 - **XLS-R and WavLM are not fine-tuned,** so the numbers are not directly comparable with systems
