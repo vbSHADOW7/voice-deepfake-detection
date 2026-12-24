@@ -1,0 +1,10 @@
+# Classical LFCC-GMM baseline. CPU only, trains in minutes.
+# Run:  python -m dfd.baseline_lfcc --config configs/lfcc_gmm.yaml
+name: lfcc_gmm
+train: asvspoof2019_la_train
+n_components: 64           # the official baseline uses 512; raise it if you have the time
+max_iter: 50
+max_clips_per_class: 2580  # all bona fide training clips and the same number of spoofed ones
+n_jobs: 4                  # more is faster but each worker needs RAM; does not affect results
+seed: 0
+test: all

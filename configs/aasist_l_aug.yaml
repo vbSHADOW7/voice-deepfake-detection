@@ -1,0 +1,24 @@
+# E3 (raw-waveform variant): AASIST-L trained with RawBoost + codec + noise augmentation.
+# Compare against configs/aasist_l.yaml to see what augmentation alone buys.
+# Codec augmentation calls ffmpeg, so epochs are slower than the clean run.
+name: aasist_l_aug
+variant: AASIST-L
+train: asvspoof2019_la_train
+dev: asvspoof2019_la_dev
+epochs: 100
+batch_size: 12
+accum_steps: 2
+eval_batch_size: 16
+lr: 1.0e-4
+lr_min: 5.0e-6
+weight_decay: 1.0e-4
+class_weights: [0.1, 0.9]
+amp: true
+swa: true
+num_workers: 8
+seed: 1234
+wandb: false
+augment:
+  rawboost: {p: 0.5, algos: [1, 2, 3]}
+  codec: {p: 0.3, kinds: [mp3, opus, tel]}
+  noise: {p: 0.3, snr_db: [10, 30]}

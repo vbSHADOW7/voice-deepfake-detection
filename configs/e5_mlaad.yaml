@@ -1,0 +1,11 @@
+# E5 (not run): add a small MLAAD subset to training to test whether generator diversity helps.
+# Prepare it with:  python scripts/prepare_protocols.py manifest --manifest mlaad_subset/manifest.csv --name mlaad_subset_train
+# MLAAD has spoofed speech only, so the manifest should also list matching real clips (e.g. M-AILABS).
+name: e5_mlaad
+ssl_model: xlsr300m
+backend: layer_attn
+train: [asvspoof2019_la_train, asvspoof2019_la_train__aug1, asvspoof2019_la_train__aug2, mlaad_subset_train]
+dev: asvspoof2019_la_dev
+test: all
+seeds: [0, 1, 2]
+epochs: 30

@@ -1,0 +1,10 @@
+# E2b: learn a weighting over all five cached XLS-R layers instead of picking one.
+# The learned layer weights are saved in results/runs/<system>/log.jsonl.
+name: e2_xlsr_layer_attn
+ssl_model: xlsr300m
+backend: layer_attn
+train: [asvspoof2019_la_train]
+dev: asvspoof2019_la_dev
+test: all
+seeds: [0, 1, 2]
+epochs: 30

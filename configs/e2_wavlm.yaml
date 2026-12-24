@@ -1,0 +1,11 @@
+# E2c: a second frozen model, WavLM Base+ (95M parameters, 768-dim).
+# Extract with:  python -m dfd.extract_embeddings --model wavlm_base_plus --protocol ...
+name: e2_wavlm
+ssl_model: wavlm_base_plus
+backend: mlp
+layer: [3, 6, 8, 10, 12]
+train: [asvspoof2019_la_train]
+dev: asvspoof2019_la_dev
+test: all
+seeds: [0, 1, 2]
+epochs: 30

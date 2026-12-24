@@ -1,0 +1,17 @@
+# E1: frozen XLS-R 300M embeddings + small MLP, trained on the CPU.
+# Needs cached embeddings first (python -m dfd.extract_embeddings ...).
+# Run:  python -m dfd.train_backend --config configs/e1_xlsr_frozen.yaml
+name: e1_xlsr_frozen
+ssl_model: xlsr300m
+backend: mlp               # logreg | mlp | layer_attn
+layer: 12                  # replace with the best layer found by E2
+train: [asvspoof2019_la_train]
+dev: asvspoof2019_la_dev
+test: all                  # every cached test set
+seeds: [0, 1, 2]
+epochs: 30
+batch_size: 256
+lr: 1.0e-3
+weight_decay: 1.0e-4
+hidden: 256
+dropout: 0.2

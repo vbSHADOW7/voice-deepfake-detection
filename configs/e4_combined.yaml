@@ -1,0 +1,10 @@
+# E4: best SSL setting from E2 + augmentation from E3.
+# Edit ssl_model / backend / layer to whatever won E2 on the dev set.
+name: e4_combined
+ssl_model: xlsr300m
+backend: layer_attn
+train: [asvspoof2019_la_train, asvspoof2019_la_train__aug1, asvspoof2019_la_train__aug2]
+dev: asvspoof2019_la_dev
+test: all
+seeds: [0, 1, 2]
+epochs: 30

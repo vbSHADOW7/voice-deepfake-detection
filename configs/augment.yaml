@@ -1,0 +1,10 @@
+# Augmentation used when extracting embeddings for augmented copies of the training set (E3, E4):
+#   python -m dfd.extract_embeddings --protocol asvspoof2019_la_train --augment configs/augment.yaml --copy 1
+#   python -m dfd.extract_embeddings --protocol asvspoof2019_la_train --augment configs/augment.yaml --copy 2
+# Each stage fires independently with probability p.
+# The codec bitrates used here differ from the degraded test sets, and AAC is never used,
+# so the aac_32k test condition stays a truly unseen codec.
+augment:
+  rawboost: {p: 0.5, algos: [1, 2, 3]}
+  codec: {p: 0.5, kinds: [mp3, opus, tel]}
+  noise: {p: 0.3, snr_db: [10, 30]}

@@ -1,0 +1,11 @@
+# E3: same classifier as E1, but trained on the clean set plus two augmented copies
+# (RawBoost + codec + noise, see configs/augment.yaml).
+name: e3_augmentation
+ssl_model: xlsr300m
+backend: mlp
+layer: 12                  # keep identical to E1 so augmentation is the only change
+train: [asvspoof2019_la_train, asvspoof2019_la_train__aug1, asvspoof2019_la_train__aug2]
+dev: asvspoof2019_la_dev
+test: all
+seeds: [0, 1, 2]
+epochs: 30

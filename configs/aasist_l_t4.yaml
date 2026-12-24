@@ -1,0 +1,22 @@
+# For a 16 GB GPU (cloud T4): the exact official AASIST-L recipe.
+# Run:  python -m dfd.train_aasist --config configs/aasist_l_t4.yaml
+# Time the first epoch before committing GPU credits: hours = minutes_per_epoch * 100 / 60.
+name: aasist_l
+variant: AASIST-L
+train: asvspoof2019_la_train
+dev: asvspoof2019_la_dev
+epochs: 100
+batch_size: 24
+accum_steps: 1
+eval_batch_size: 48
+amp: false
+lr: 1.0e-4
+lr_min: 5.0e-6
+weight_decay: 1.0e-4
+class_weights: [0.1, 0.9]
+freq_aug: false
+swa: true
+num_workers: 4
+seed: 1234
+augment: null
+wandb: false

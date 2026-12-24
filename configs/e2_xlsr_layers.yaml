@@ -1,0 +1,11 @@
+# E2a: which XLS-R layer generalises best? One classifier per cached layer.
+# Systems are named e2_xlsr_layers_L4, _L8, ... Choose the layer on dev EER only.
+name: e2_xlsr_layers
+ssl_model: xlsr300m
+backend: mlp
+layer: [4, 8, 12, 16, 24]
+train: [asvspoof2019_la_train]
+dev: asvspoof2019_la_dev
+test: all
+seeds: [0, 1, 2]
+epochs: 30

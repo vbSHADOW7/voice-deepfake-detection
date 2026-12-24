@@ -1,0 +1,29 @@
+# Train AASIST-L from scratch on ASVspoof 2019 LA, settings for a 6 GB GPU. Not used in the results.
+# Published EER on 2019 LA eval is about 1%; aim to land within 0.5 points of that.
+# Run:  python -m dfd.train_aasist --config configs/aasist_l.yaml
+#
+# The official recipe uses batch 24 in full precision, which needs about 9 GB of GPU memory.
+# A 6 GB RTX 4050 cannot hold that (it falls back to system RAM and becomes 10x slower), so this
+# config uses batch 12 with mixed precision and accumulates 2 batches per update: the effective
+# batch size is still 24. Measured speed: about 16 min per epoch plus about 7 min of dev scoring.
+# 100 epochs is therefore about 35 to 40 hours; the run can be stopped and resumed at any time.
+# On a 16 GB GPU (cloud T4) use configs/aasist_l_t4.yaml, which is the exact official recipe.
+name: aasist_l
+variant: AASIST-L          # 85k parameters
+train: asvspoof2019_la_train
+dev: asvspoof2019_la_dev
+epochs: 100
+batch_size: 12
+accum_steps: 2             # 12 x 2 = effective batch 24
+eval_batch_size: 16
+amp: true                  # if the loss ever becomes NaN: set false, batch_size 8, accum_steps 3
+lr: 1.0e-4
+lr_min: 5.0e-6
+weight_decay: 1.0e-4
+class_weights: [0.1, 0.9]  # [spoof, bona fide]: the data has 9 spoofed clips per real one
+freq_aug: false
+swa: true
+num_workers: 6
+seed: 1234
+augment: null
+wandb: false               # set true after `pip install wandb` and `wandb login`

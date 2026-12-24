@@ -1,0 +1,4 @@
+# Where all audio lives. Relative paths are taken from the project folder.
+# You can also set the DFD_DATA_ROOT environment variable, which wins over this file
+# (handy on a cloud machine, where the data sits somewhere else).
+data_root: data/raw
