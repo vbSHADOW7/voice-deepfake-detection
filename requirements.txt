@@ -1,0 +1,22 @@
+# Detection environment. Install PyTorch first, with CUDA:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
+# then:  pip install -r requirements.txt  &&  pip install -e .
+# requirements.lock.txt holds the exact versions this code was tested with.
+torch
+transformers
+huggingface_hub
+numpy
+scipy
+pandas
+scikit-learn
+soundfile
+av
+pyyaml
+tqdm
+matplotlib
+joblib
+imageio-ffmpeg   # bundles an ffmpeg binary, so no system install is needed
+gradio
+pytest
+ruff
+# optional: wandb (experiment tracking), captum (saliency maps)

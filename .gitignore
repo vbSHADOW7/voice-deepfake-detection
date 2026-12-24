@@ -1,0 +1,26 @@
+.venv/
+.venv-tts/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+wandb/
+
+# audio, features, checkpoints and scores never go in git
+data/raw/
+data/tts_models/
+data/embeddings/
+data/protocols/*.csv
+results/runs/
+results/scores/
+results/logs/
+results/tables/errors/
+*.flac
+*.wav
+*.mp3
+*.npz
+*.pt
+*.joblib
+!third_party/aasist/models/weights/*.pth
